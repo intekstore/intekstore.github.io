@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1117">
+  <meta name="description" content="Official GitHub profile and public projects of intekstore.">
+  <title>intekstore — GitHub Projects</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0d1117; --panel: #161b22; --border: #30363d;
+      --text: #e6edf3; --muted: #919ba6; --accent: #58a6ff;
+      --green: #3fb950;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font: 15px/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(100% - 36px, 1000px); margin: auto; }
+    header { border-bottom: 1px solid var(--border); padding: 18px 0; }
+    .nav { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .brand { font-weight:700; font-size:18px; letter-spacing:-.4px; }
+    .brand span { color:var(--muted); font-weight:400; }
+    .github-link { color:var(--muted); font-size:14px; }
+    .hero { padding:58px 0 34px; }
+    .eyebrow { color:var(--green); font-weight:650; font-size:13px; letter-spacing:.08em; text-transform:uppercase; }
+    h1 { margin:8px 0 10px; font-size:clamp(34px, 7vw, 54px); line-height:1.1; letter-spacing:-1.8px; }
+    .intro { color:var(--muted); max-width:650px; margin:0; font-size:16px; }
+    .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:23px; }
+    .btn { display:inline-flex; align-items:center; gap:8px; padding:9px 14px; border:1px solid var(--border); border-radius:7px; font-weight:600; font-size:14px; }
+    .btn.primary { background:#238636; border-color:#238636; color:white; }
+    .section-head { display:flex; align-items:center; justify-content:space-between; gap:16px; margin:25px 0 15px; }
+    h2 { font-size:20px; margin:0; }
+    #count { color:var(--muted); font-size:13px; }
+    .tools { display:flex; gap:10px; margin-bottom:17px; }
+    input, select {
+      min-width:0; background:var(--panel); color:var(--text);
+      border:1px solid var(--border); border-radius:7px; padding:10px 12px;
+      font:inherit; outline:none;
+    }
+    input { flex:1; }
+    input:focus, select:focus { border-color:var(--accent); }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .repo { background:var(--panel); border:1px solid var(--border); border-radius:9px; padding:17px; min-width:0; }
+    .repo:hover { border-color:#586574; }
+    .repo-name { color:var(--accent); font-weight:650; overflow-wrap:anywhere; }
+    .repo p { color:var(--muted); margin:9px 0 16px; font-size:14px; min-height:44px; overflow-wrap:anywhere; }
+    .meta { display:flex; flex-wrap:wrap; gap:13px; color:var(--muted); font-size:12px; }
+    .dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px; background:var(--accent); }
+    .status { color:var(--muted); padding:24px 0; }
+    footer { border-top:1px solid var(--border); margin-top:55px; padding:23px 0 35px; color:var(--muted); font-size:13px; }
+    @media(max-width:650px) {
+      .grid { grid-template-columns:1fr; }
+      .hero { padding-top:42px; }
+      .tools { flex-direction:column; }
+      .repo p { min-height:0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="/">intekstore <span>/ GitHub</span></a>
+      <a class="github-link" href="https://github.com/intekstore" target="_blank" rel="noopener">GitHub profile ↗</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Developer profile</div>
+      <h1>Hi, I'm intekstore.</h1>
+      <p class="intro">Welcome to my GitHub home. Explore my public repositories, projects and experiments.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/intekstore" target="_blank" rel="noopener">View GitHub profile ↗</a>
+        <a class="btn" href="https://github.com/intekstore?tab=repositories" target="_blank" rel="noopener">All repositories ↗</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="repos-title">
+      <div class="section-head">
+        <h2 id="repos-title">Public repositories</h2>
+        <span id="count">Loading…</span>
+      </div>
+      <div class="tools">
+        <input id="search" type="search" placeholder="Search repositories…" aria-label="Search repositories">
+        <select id="sort" aria-label="Sort repositories">
+          <option value="updated">Recently updated</option>
+          <option value="stars">Most stars</option>
+          <option value="name">Name A–Z</option>
+        </select>
+      </div>
+      <div id="status" class="status" role="status">Loading public repositories from GitHub…</div>
+      <div id="repos" class="grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">© <span id="year"></span> intekstore · Hosted with GitHub Pages</div>
+  </footer>
+
+  <script>
+    const username = "intekstore";
+    const repoContainer = document.getElementById("repos");
+    const statusEl = document.getElementById("status");
+    const countEl = document.getElementById("count");
+    const searchEl = document.getElementById("search");
+    const sortEl = document.getElementById("sort");
+    let repositories = [];
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function escapeHTML(value = "") {
+      return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[char]);
+    }
+
+    function renderRepositories() {
+      const query = searchEl.value.trim().toLowerCase();
+      const sort = sortEl.value;
+      const filtered = repositories.filter(repo =>
+        `${repo.name} ${repo.description || ""} ${repo.language || ""}`.toLowerCase().includes(query)
+      );
+
+      if (sort === "stars") filtered.sort((a, b) => b.stargazers_count - a.stargazers_count);
+      else if (sort === "name") filtered.sort((a, b) => a.name.localeCompare(b.name));
+      else filtered.sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at));
+
+      countEl.textContent = `${filtered.length} of ${repositories.length}`;
+      repoContainer.innerHTML = filtered.map(repo => `
+        <article class="repo">
+          <a class="repo-name" href="${escapeHTML(repo.html_url)}" target="_blank" rel="noopener">${escapeHTML(repo.name)}</a>
+          <p>${escapeHTML(repo.description || "No description provided.")}</p>
+          <div class="meta">
+            ${repo.language ? `<span><i class="dot"></i>${escapeHTML(repo.language)}</span>` : ""}
+            <span>★ ${Number(repo.stargazers_count).toLocaleString()}</span>
+            <span>⑂ ${Number(repo.forks_count).toLocaleString()}</span>
+          </div>
+        </article>
+      `).join("");
+
+      if (!filtered.length) {
+        statusEl.hidden = false;
+        statusEl.textContent = repositories.length ? "No repositories match your search." : "No public repositories found.";
+      } else {
+        statusEl.hidden = true;
+      }
+    }
+
+    async function loadRepositories() {
+      try {
+        const response = await fetch(`https://api.github.com/users/${username}/repos?type=public&sort=updated&per_page=100`);
+        if (!response.ok) throw new Error(response.status === 403 ? "GitHub API rate limit reached. Please try again later." : `GitHub returned error ${response.status}.`);
+        repositories = await response.json();
+        repositories = repositories.filter(repo => !repo.fork || repo.name);
+        renderRepositories();
+      } catch (error) {
+        statusEl.textContent = `${error.message} You can still browse all repositories on GitHub.`;
+        const link = document.createElement("a");
+        link.href = `https://github.com/${username}?tab=repositories`;
+        link.textContent = " Open GitHub repositories ↗";
+        link.target = "_blank";
+        link.rel = "noopener";
+        statusEl.appendChild(link);
+        countEl.textContent = "";
+      }
+    }
+
+    searchEl.addEventListener("input", renderRepositories);
+    sortEl.addEventListener("change", renderRepositories);
+    loadRepositories();
+  </script>
+</body>
+</html>
