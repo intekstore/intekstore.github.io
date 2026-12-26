@@ -1,32 +1,32 @@
 <p align="center"><img src="assets/poster.png" alt="intekstore"></p>
 
-# intekstore
+<p align="center"><a href="https://intekstore.github.io/"><b>Visit the store</b></a></p>
 
-Android apps, grouped by what they help you do. **[Visit the store](https://intekstore.github.io/)**
+## Who we are
 
-| | App | Category |
-|---|---|---|
-| <img src="https://intekstore.github.io/authenticator/assets/icon-512.png" width="40" alt=""> | [Authenticator](https://intekstore.github.io/authenticator/) | Security |
-| <img src="https://intekstore.github.io/notes/images/icon.png" width="40" alt=""> | [Notes](https://intekstore.github.io/notes/) | Productivity |
-| <img src="https://intekstore.github.io/inventory/docs/images/icon.png" width="40" alt=""> | [Stock Manager](https://intekstore.github.io/inventory/) | Business |
+intekstore makes straightforward Android apps for everyday work. We like apps that do one job well, are easy to pick up and keep your information on your own phone.
 
-The website lists new apps automatically. This table is updated by hand.
+## Our apps
 
-## How it works
+### <img src="https://intekstore.github.io/inventory/docs/images/icon.png" width="36" align="top" alt=""> [Stock Manager](https://intekstore.github.io/inventory/)
 
-- `assets/site.js` and `assets/site.css` give every app site the same design.
-- Each app repository holds its own `app.json`.
-- Downloads and version notes come from GitHub Releases. Only the latest version can be downloaded from the site.
+**Business** · Track what comes in and goes out, get low-stock alerts and share PDF reports.
 
-## Add a new app
+### <img src="https://intekstore.github.io/notes/images/icon.png" width="36" align="top" alt=""> [Notes](https://intekstore.github.io/notes/)
 
-1. Copy `index.html`, `privacy.html`, `terms.html` and `app.json` from an app repository.
-2. Change `data-repo` and the title in the HTML files, then edit `app.json`: name, category, tagline, icon, features, screenshots and privacy.
-3. Turn on GitHub Pages.
-4. Publish a release with the APK attached.
+**Productivity** · Notes and checklists with folders, colours and paper styles. Works offline.
 
-Categories: Security, Productivity, Business, Tools, Games, Themes, Other. Feature icons are [Font Awesome](https://fontawesome.com/search?o=r&m=free&s=solid) names.
+### <img src="https://intekstore.github.io/authenticator/assets/icon-512.png" width="36" align="top" alt=""> [Authenticator](https://intekstore.github.io/authenticator/)
 
-## Support
+**Security** · Two-step login codes and a password generator, kept on your phone.
 
-[inteksoft@proton.me](mailto:inteksoft@proton.me)
+## What we care about
+
+- **Simple to use.** You shouldn't need training to get started.
+- **Works offline.** Our current apps don't depend on an internet connection.
+- **Your data is yours.** It stays on your device, and each app explains this in its privacy policy.
+- **Always improving.** Every new version comes with notes on what changed.
+
+## Get in touch
+
+Questions, problems or ideas? Write to us at [inteksoft@proton.me](mailto:inteksoft@proton.me). If something isn't working, tell us your phone model, Android version and what you were doing.
