@@ -20,6 +20,10 @@ intekstore makes straightforward Android apps for everyday work. We like apps th
 
 **Security** · Two-step login codes and a password generator, kept on your phone.
 
+### <img src="https://intekstore.github.io/thirukural/assets/icon-512.png" width="36" align="top" alt=""> [Thirukural](https://intekstore.github.io/thirukural/)
+
+**Education** · One Thirukkural a day with meaning, picture stories and Tamil voice.
+
 ## What we care about
 
 - **Simple to use.** You shouldn't need training to get started.
