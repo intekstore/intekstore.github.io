@@ -1,0 +1,10 @@
+# intekstore
+
+> Android apps for everyday work.
+
+## Apps
+- [Authenticator](https://intekstore.github.io/authenticator/): Two-step login codes that work offline.
+- [Notes](https://intekstore.github.io/notes/): Simple, private notes and checklists for Android.
+- [Stock Manager](https://intekstore.github.io/inventory/): Add, issue and track stock on your Android phone.
+
+Contact: inteksoft@proton.me
