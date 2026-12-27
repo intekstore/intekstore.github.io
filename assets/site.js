@@ -9,7 +9,6 @@ document.head.append(Object.assign(document.createElement('link'),{rel:'styleshe
 const fa=n=>{const i=document.createElement('i');i.className='fa-solid fa-'+n;i.setAttribute('aria-hidden','true');return i};
 function logo(){
   let n=0;const i=document.createElement('img');i.alt='intekstore';i.src=LOGOS[0];
-  i.onload=()=>document.head.append(Object.assign(document.createElement('link'),{rel:'icon',href:i.src}));
   i.onerror=()=>++n<LOGOS.length?i.src=LOGOS[n]:i.replaceWith('intekstore');
   return i;
 }
@@ -73,6 +72,7 @@ async function run(){
   const main=document.querySelector('main');
   /* the store's own policy pages are written in their HTML files */
   if(!repo&&page!=='home'){shell();return}
+  main.replaceChildren(); /* swap the static copy for the live page */
   if(!repo){
     shell();
     const box=el('div',{textContent:'Loading apps…'}),s=sec('Our apps',box);s.id='apps';
@@ -81,7 +81,7 @@ async function run(){
     return;
   }
   const c=await json(`/${repo}/app.json`).catch(()=>({name:repo}));
-  shell();document.title=c.name+({privacy:' privacy policy',terms:' terms of use'}[page]||'');
+  shell();
   if(page!=='home'){
     const common=page==='terms'?[['Using the app','You may install and use the app for lawful purposes. The source code is covered by the licence in its repository, where one is given.'],['Your data','You are responsible for your data and for keeping backups.'],['No warranty','The app is provided as is. To the extent the law allows, intekstore is not liable for loss of data or other loss from using it.'],['Changes','These terms may be updated. The latest version is on this page.']]:[];
     const rows=[...(c[page]||[]),...common,['Contact',MAIL]];
