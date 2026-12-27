@@ -1,8 +1,8 @@
 (()=>{
 const USER='intekstore', MAIN=USER+'.github.io', MAIL='inteksoft@proton.me';
 /* category order; a repo picks one with "category" in app.json or a GitHub topic */
-const CATS=['Security','Productivity','Business','Tools','Games','Themes','Other'];
-const CI={Security:'shield-halved',Productivity:'list-check',Business:'briefcase',Tools:'gear',Games:'gamepad',Themes:'palette',Other:'mobile-screen'};
+const CATS=['Security','Productivity','Business','Education','Tools','Games','Themes','Other'];
+const CI={Security:'shield-halved',Productivity:'list-check',Business:'briefcase',Education:'graduation-cap',Tools:'gear',Games:'gamepad',Themes:'palette',Other:'mobile-screen'};
 /* logo already uploaded to the main repo: the first path that loads is used */
 const LOGOS=['/assets/logo.png','/logo.png','/images/logo.png','/97151.png','/assets/97151.png'];
 document.head.append(Object.assign(document.createElement('link'),{rel:'stylesheet',href:'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css'}));
