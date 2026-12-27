@@ -48,7 +48,7 @@ function shell(){
   const home=repo?`/${repo}/`:'/';
   const links=repo?[[home+'#download','Download','download'],['/','All apps','table-cells-large']]:[['/#apps','Apps','table-cells-large']];
   document.body.prepend(el('header',{className:'top'},el('div',{className:'wrap'},el('a',{className:'brand',href:'/'},logo()),...links.map(([href,t,i])=>el('a',{href},fa(i),' '+t)))));
-  document.body.append(el('footer',{},el('div',{className:'wrap'},...(repo?[el('a',{href:home+'privacy.html'},fa('user-shield'),' Privacy policy'),el('a',{href:home+'terms.html'},fa('file-contract'),' Terms of use')]:[]),el('a',{href:'mailto:'+MAIL},fa('envelope'),' '+MAIL),el('span',{textContent:`© ${new Date().getFullYear()} intekstore`}))));
+  document.body.append(el('footer',{},el('div',{className:'wrap'},...([el('a',{href:home+'privacy.html'},fa('user-shield'),' Privacy policy'),el('a',{href:home+'terms.html'},fa('file-contract'),' Terms of use')]),el('a',{href:'mailto:'+MAIL},fa('envelope'),' '+MAIL),el('span',{textContent:`© ${new Date().getFullYear()} intekstore`}))));
 }
 const hero=(title,text,icon)=>el('div',{className:'hero'},el('div',{className:'wrap'},icon&&el('img',{className:'appimg',src:icon,alt:''}),el('h1',{textContent:title}),el('p',{className:'lead',textContent:text})));
 const clean=s=>(s||'').replace(/^#+ */gm,'').replace(/^[-*] /gm,'• ').replace(/\*\*|`/g,'').trim();
@@ -71,6 +71,8 @@ async function releases(box){
 }
 async function run(){
   const main=document.querySelector('main');
+  /* the store's own policy pages are written in their HTML files */
+  if(!repo&&page!=='home'){shell();return}
   if(!repo){
     shell();
     const box=el('div',{textContent:'Loading apps…'}),s=sec('Our apps',box);s.id='apps';
