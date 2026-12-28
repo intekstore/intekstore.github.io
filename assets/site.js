@@ -18,10 +18,10 @@ const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(t
 const sec=(title,body,alt)=>el('section',{className:'sec'+(alt?' alt':'')},el('div',{className:'wrap'},el('h2',{textContent:title}),body));
 const json=u=>fetch(u).then(r=>{if(!r.ok)throw r.status;return r.json()});
 /* GitHub allows 60 anonymous calls an hour, so keep answers for 10 minutes */
-async function api(path){
+async function api(path,age=6e5){
   const key='gh:'+path;let old;
   try{old=JSON.parse(localStorage.getItem(key))}catch{}
-  if(old&&Date.now()-old.t<6e5)return old.d;
+  if(old&&Date.now()-old.t<age)return old.d;
   try{const d=await json('https://api.github.com/'+path);try{localStorage.setItem(key,JSON.stringify({t:Date.now(),d}))}catch{}return d}
   catch(e){if(old)return old.d;throw e}
 }
@@ -53,7 +53,7 @@ const hero=(title,text,icon)=>el('div',{className:'hero'},el('div',{className:'w
 const clean=s=>(s||'').replace(/^#+ */gm,'').replace(/^[-*] /gm,'• ').replace(/\*\*|`/g,'').trim();
 async function releases(box){
   try{
-    const list=(await api(`repos/${USER}/${repo}/releases?per_page=100`)).filter(r=>!r.draft);
+    const list=(await api(`repos/${USER}/${repo}/releases?per_page=100`,0)).filter(r=>!r.draft);
     if(!list.length){box.textContent='No release published yet.';return}
     const latest=list.find(r=>!r.prerelease)||list[0];
     box.textContent='';
@@ -71,7 +71,7 @@ async function releases(box){
 async function run(){
   const main=document.querySelector('main');
   /* the store's own policy pages are written in their HTML files */
-  if(!repo&&page!=='home'){shell();return}
+  if(page==='admin'||(!repo&&page!=='home')){shell();return}
   main.replaceChildren(); /* swap the static copy for the live page */
   if(!repo){
     shell();
