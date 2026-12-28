@@ -90,6 +90,7 @@ async function run(){
     main.append(doc);return;
   }
   main.append(hero(c.name,c.tagline||'',c.icon));
+  const extra=document.getElementById('extra');if(extra)main.append(extra);
   if(c.features)main.append(sec('What you can do',grid(c.features.map(([h,p,i])=>el('div',{className:'card'},el('span',{className:'fi'},fa(i||'circle-check')),el('h3',{textContent:h}),el('p',{textContent:p}))))));
   if(c.shots)main.append(sec('Screens',el('div',{},el('div',{className:'shots',tabIndex:0},...c.shots.map(([src,t])=>el('figure',{},el('img',{src,alt:t,loading:'lazy'}),el('figcaption',{textContent:t})))),el('p',{className:'muted',textContent:c.shotsNote||''})),true));
   const box=el('div',{textContent:'Loading releases…'}),dl=sec('Download and versions',box);dl.id='download';main.append(dl);
