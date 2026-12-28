@@ -24,6 +24,10 @@ intekstore makes straightforward Android apps for everyday work. We like apps th
 
 **Education** · One Thirukkural a day with meaning, picture stories and Tamil voice.
 
+### <img src="https://intekstore.github.io/wpstickers/assets/icon-512.png" width="36" align="top" alt=""> [Stickers](https://intekstore.github.io/wpstickers/)
+
+**Tools** · Fun sticker packs for WhatsApp and Kural.
+
 ## What we care about
 
 - **Simple to use.** You shouldn't need training to get started.

@@ -7,5 +7,6 @@
 - [Notes](https://intekstore.github.io/notes/): Simple, private notes and checklists for Android.
 - [Stock Manager](https://intekstore.github.io/inventory/): Add, issue and track stock on your Android phone.
 - [Thirukural](https://intekstore.github.io/thirukural/): One Thirukkural a day with meaning, picture stories and Tamil voice.
+- [Stickers](https://intekstore.github.io/wpstickers/): Fun sticker packs for WhatsApp and Kural.
 
 Contact: inteksoft@proton.me
